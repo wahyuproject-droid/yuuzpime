@@ -27,8 +27,8 @@ class TakoTheme {
 
   static ThemeData dark() {
     final scheme = const ColorScheme.dark(
-      primary: tkGradientBlue,
-      onPrimary: Colors.white,
+      primary: Colors.white,
+      onPrimary: Colors.black,
       secondary: tkCoral,
       onSecondary: Colors.white,
       error: tkCoral,
@@ -42,7 +42,7 @@ class TakoTheme {
       brightness: Brightness.dark,
       fontFamily: GoogleFonts.dmSans().fontFamily,
       colorScheme: scheme,
-      primaryColor: tkGradientBlue,
+      primaryColor: Colors.white,
       scaffoldBackgroundColor: tkDarkerBlue,
       textTheme: darkTextTheme,
       appBarTheme: AppBarTheme(
@@ -56,6 +56,7 @@ class TakoTheme {
           fontWeight: FontWeight.w700,
         ),
       ),
+      splashFactory: InkRipple.splashFactory,
       dividerTheme: const DividerThemeData(color: Colors.white12),
       chipTheme: ChipThemeData(
         backgroundColor: tkGrey,
@@ -64,11 +65,11 @@ class TakoTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(
-        color: tkCoral,
+        color: Colors.white,
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: tkDarkBlue,
-        indicatorColor: tkGradientBlue.withValues(alpha: .25),
+        indicatorColor: Colors.white.withValues(alpha: .16),
         labelTextStyle: WidgetStatePropertyAll(
           GoogleFonts.dmSans(fontSize: 11, fontWeight: FontWeight.w800),
         ),

@@ -3,7 +3,7 @@ description: A modern anime catalogue and watchlist app built with Flutter.
 
 publish_to: "none"
 
-version: 1.9.3+8
+version: 1.9.4+9
 
 environment:
   sdk: ">=3.0.0 <4.0.0"

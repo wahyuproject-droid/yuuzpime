@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/yuuz_glass_nav.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -20,6 +21,8 @@ class _MainScreenState extends State<MainScreen> {
   late final WebViewManager webViewManagerController;
   late final PageController _pageController;
   final currentIndex = 0.obs;
+  int? _targetPage;
+  int _navigationEpoch = 0;
 
   final List<Widget> _pages = [
     const HomeScreen(),
@@ -78,79 +81,38 @@ class _MainScreenState extends State<MainScreen> {
       body: PageView(
         controller: _pageController,
         allowImplicitScrolling: true,
-        onPageChanged: (index) => setState(() => currentIndex.value = index),
+        onPageChanged: (index) { if (_targetPage == null && mounted) setState(() => currentIndex.value = index); },
         children: _pages,
       ),
       bottomNavigationBar: _buildBottomNavigation(),
     );
   }
 
-  Widget _buildBottomNavigation() => SafeArea(
-        minimum: const EdgeInsets.fromLTRB(24, 0, 24, 12),
-        child: Obx(
-          () => Container(
-            height: 64,
-            padding: const EdgeInsets.all(6),
-            decoration: BoxDecoration(
-              color: tkDarkBlue,
-              borderRadius: BorderRadius.circular(36),
-              border: Border.all(color: tkSurfaceBorder),
-            ),
-            child: Row(
-              children: [
-                _navigationItem(0, Icons.home_rounded, 'Home'),
-                _navigationItem(
-                    1, Icons.play_circle_outline_rounded, 'Watchlist'),
-                _navigationItem(2, Icons.bookmark_border_rounded, 'Saved'),
-              ],
-            ),
-          ),
-        ),
-      );
-
-  Widget _navigationItem(int index, IconData icon, String label) {
-    final selected = currentIndex.value == index;
-    return Expanded(
-      child: InkWell(
-        borderRadius: BorderRadius.circular(30),
-        onTap: () {
-          setState(() => currentIndex.value = index);
-          _pageController.animateToPage(
-            index,
-            duration: const Duration(milliseconds: 380),
-            curve: Curves.easeOutCubic,
-          );
-        },
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 190),
-          curve: Curves.easeOut,
-          height: 52,
-          decoration: BoxDecoration(
-            color: selected ? tkGradientBlue : Colors.transparent,
-            borderRadius: BorderRadius.circular(28),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon,
-                  size: 22,
-                  color: selected ? Colors.white : tkMutedText),
-              if (selected) ...[
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(label,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.dmSans(
-                        color: Colors.white,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                      )),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
+  Future<void> _selectPage(int index) async {
+    if (!_pageController.hasClients || index == currentIndex.value && _targetPage == null) return;
+    final epoch = ++_navigationEpoch;
+    _targetPage = index;
+    setState(() => currentIndex.value = index);
+    try {
+      if (MediaQuery.disableAnimationsOf(context)) {
+        _pageController.jumpToPage(index);
+      } else {
+        await _pageController.animateToPage(index, duration: const Duration(milliseconds: 360), curve: Curves.easeOutCubic);
+      }
+    } finally {
+      if (mounted && epoch == _navigationEpoch) {
+        _targetPage = null;
+        final actual = _pageController.hasClients ? _pageController.page?.round() : null;
+        if (actual != null && actual != currentIndex.value) setState(() => currentIndex.value = actual);
+      }
+    }
   }
+
+  Widget _buildBottomNavigation() => SafeArea(
+    minimum: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+    child: Center(heightFactor: 1, child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 480),
+      child: YuuzGlassNav(index: currentIndex.value, onSelected: _selectPage),
+    )),
+  );
 }
