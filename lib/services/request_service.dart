@@ -59,6 +59,8 @@ class RequestService extends GetxService {
     return getSource(Uri.parse(page));
   }
 
+  Future<http.Response> requestAppUpdate(String url) => _get(Uri.parse(url), headers: const {'Accept': 'application/json', 'Cache-Control': 'no-cache'});
+
   Future<http.Response> requestGitHubUpdate(String url) => _get(
         Uri.parse(url),
         headers: const {'Accept': 'application/vnd.github+json'},

@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 
 /// Collection of all app related constants go here
 
-const String version = 'yuuzpime-tako-v1.9.2';
+const String version = 'yuuzpime-tako-v1.9.3';
 const license = 'PolyForm Noncommercial License 1.0.0';
-const String latestRelease =
-    'https://api.github.com/repos/wahyuproject-droid/yuuzpime/releases/tags/yuuzpime-tako-v1.9.1';
+const String latestRelease = 'https://yuuzpime.vercel.app/updates/latest.json';
+const String displayVersion = '1.9.3';
+const String yuuzSupport = 'https://sociabuzz.com/yuuzdisini';
 
 /// Catalog source. Override for an owned API or staging source with:
 /// `--dart-define=SOURCE_BASE_URL=https://catalog.example.com`.
