@@ -1,1 +1,8 @@
-{"available":false,"message":"Belum ada APK bertanda tangan yang dipublikasikan melalui server pembaruan."}
+{
+  "available": false,
+  "message": "Pembaruan bertanda tangan belum tersedia melalui server publik.",
+  "releaseVersion": "1.9.3",
+  "releaseSize": 190703937,
+  "releaseSha256": "454b63701765df2597c8c22129ef900075616a6f91d0db38cb63116a29314774",
+  "webDownload": null
+}
