@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "mkdir -p web/assets/screenshots && cp assets/screenshots/search-bleach-current.jpg assets/screenshots/watchlist-current.jpg assets/screenshots/genre-action-current.jpg web/assets/screenshots/ && sed -i 's|https://raw.githubusercontent.com/wahyuproject-droid/yuuzpime/main/assets/screenshots/|/assets/screenshots/|g' web/index.html",
+  "buildCommand": "d=assets/screenshots; mkdir -p web/$d && for n in search-bleach watchlist genre-action; do cp \"$d/$n-current.jpg\" \"web/$d/\" || exit 1; done && sed -i 's|https://raw.githubusercontent.com/[^\"]*/assets/|/assets/|g' web/index.html",
   "installCommand": "echo No web dependencies",
   "outputDirectory": "web"
 }
